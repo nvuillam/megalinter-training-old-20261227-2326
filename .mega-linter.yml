@@ -72,5 +72,6 @@ COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today (duplication of w
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
 
-# Agent skills installed by "npx skills add oxsecurity/megalinter/skills": third-party files we do not edit, updated with the skills CLI
-FILTER_REGEX_EXCLUDE: (.claude/skills/|.agents/skills/)
+# Files we do not maintain: agent skills installed by "npx skills add oxsecurity/megalinter/skills" (updated with the skills CLI),
+# generated code (web/dist/) and vendored code (web/vendor/). web/src/ stays linted
+FILTER_REGEX_EXCLUDE: (.claude/skills/|.agents/skills/|web/dist/|web/vendor/)
