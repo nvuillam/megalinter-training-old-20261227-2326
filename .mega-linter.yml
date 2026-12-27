@@ -91,3 +91,6 @@ DISABLE_ERRORS_LINTERS:
 # Files we do not maintain: agent skills installed by "npx skills add oxsecurity/megalinter/skills" (updated with the skills CLI),
 # generated code (web/dist/) and vendored code (web/vendor/). web/src/ stays linted
 FILTER_REGEX_EXCLUDE: (.claude/skills/|.agents/skills/|web/dist/|web/vendor/)
+
+# Faster: no linter holds the CI for more than 3 minutes
+LINTER_TIMEOUT_SECONDS: 180
