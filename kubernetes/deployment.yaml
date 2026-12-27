@@ -29,7 +29,9 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/patchwork/api:latest
+          # DS200005 (unpinned image) is accepted: no release is published yet to pin the image to.
+          # Same reason as the checkov skips CKV_K8S_14 and CKV_K8S_43
+          image: ghcr.io/patchwork/api:latest # DevSkim: ignore DS200005
           resources:
             requests:
               cpu: 100m
