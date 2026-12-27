@@ -11,5 +11,11 @@ def test_at_most_three_reviewers():
     assert len(suggest_reviewers(pulls, "z")) <= 3
 
 
+def test_reviewer_count_is_configurable():
+    pulls = [(n, "Change", name) for n, name in enumerate(["a", "b", "c", "d", "e"])]
+    assert len(suggest_reviewers(pulls, "z", 2)) == 2
+    assert len(suggest_reviewers(pulls, "z", 5)) == 5
+
+
 def test_review_label_formats_the_count():
     assert review_label(3) == "Reviews: 3"
