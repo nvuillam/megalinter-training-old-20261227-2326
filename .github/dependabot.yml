@@ -1,0 +1,16 @@
+---
+# Dependabot proposes the updates of the GitHub Actions used by the workflows, once a week.
+# oxsecurity/megalinter is referenced by its moving "beta" ref, which always runs the latest beta:
+# Dependabot has nothing to update there, as it follows version tags and commit hashes
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # One pull request for all the actions of the week
+    groups:
+      github-actions:
+        patterns:
+          - "*"
