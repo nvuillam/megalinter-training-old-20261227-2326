@@ -6,7 +6,7 @@ metadata:
   labels:
     app: patchwork-api
 spec:
-  replicas: "2"
+  replicas: 2
   selector:
     matchLabels:
       app: patchwork-api
@@ -15,10 +15,21 @@ spec:
       labels:
         app: patchwork-api
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: api
           image: ghcr.io/patchwork/api:latest
           ports:
             - containerPort: 8080
           securityContext:
-            privileged: true
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsUser: 10001
+            capabilities:
+              drop:
+                - ALL

@@ -2,6 +2,7 @@
 
 
 def suggest_reviewers(pulls: list, author: str, count: int = 3) -> list[str]:
+    """Return up to count reviewers, the most frequent first, never the author."""
     scores: dict[str, int] = {}
     for pull in pulls:
         reviewer = pull[2]
@@ -11,4 +12,5 @@ def suggest_reviewers(pulls: list, author: str, count: int = 3) -> list[str]:
 
 
 def review_label(count: int) -> str:
+    """Return the label that shows a number of reviews."""
     return f"Reviews: {count}"
