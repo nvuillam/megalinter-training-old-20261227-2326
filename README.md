@@ -24,4 +24,11 @@ cd api && python -m patchwork.app octo/demo
 
 The API will receive the repository name and return the suggested reviewers.
 
+### Configuration
+
+The secrets are read from environment variables. Never write them in a file of the repository.
+
+- `PATCHWORK_API_KEY`: the key of the code host API, required to read the open pull requests
+- `PATCHWORK_WEBHOOK_URL`: the webhook URL of the daily digest, with its credentials, set by the deployment
+
 The design notes are in the [hackathon wiki](https://github.com/oxsecurity/patchwork-hackathon-notes/wiki).
