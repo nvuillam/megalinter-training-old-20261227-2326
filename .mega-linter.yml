@@ -58,8 +58,6 @@ NATIVE_LINTERS:
 # bandit B101 flags "assert", which is how pytest tests are written. The tests have no security surface
 PYTHON_BANDIT_FILTER_REGEX_EXCLUDE: (api/tests/)
 
-# Accepted lint debt: today's errors pass, one more fails. Lower each threshold as errors are fixed, remove it at 0
-DOCKERFILE_HADOLINT_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today (DL3008, curl version not pinned)
 # lychee checks external websites: its count changes without any code change, it reports without blocking
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
