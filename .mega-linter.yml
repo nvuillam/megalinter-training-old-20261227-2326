@@ -44,8 +44,13 @@ PRE_COMMANDS:
     venv: mypy
     run_before_linters: true
 
+# One line that sums up the run in the log. The commands run after the linters and before the reporters, so the report files do
+# not exist yet: it counts the log that each linter leaves in linters_logs (<LINTER_KEY>-SUCCESS.log or <LINTER_KEY>-ERROR.log)
 POST_COMMANDS:
-  - command: ls megalinter-reports; ls megalinter-reports/linters_logs | head -5; ls -la megalinter-reports/*.json
+  - command: >-
+      ran=$(ls megalinter-reports/linters_logs | wc -l);
+      failed=$(ls megalinter-reports/linters_logs | grep -c -e '-ERROR.log$');
+      echo "MegaLinter summary: $ran linters ran, $failed failed"
     cwd: workspace
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
