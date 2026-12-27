@@ -44,6 +44,10 @@ PRE_COMMANDS:
     venv: mypy
     run_before_linters: true
 
+POST_COMMANDS:
+  - command: ls megalinter-reports; ls megalinter-reports/linters_logs | head -5; ls -la megalinter-reports/*.json
+    cwd: workspace
+
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
