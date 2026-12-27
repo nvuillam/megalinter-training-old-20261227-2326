@@ -5,8 +5,9 @@ export interface PullRequest {
   suggestions: string[];
 }
 
-export async function fetchPulls(repo: string): Promise<PullRequest[]> {
-  const response = await fetch(`/api/pulls?repo=${encodeURIComponent(repo)}`);
+export async function fetchPulls(repo: string, draft = false): Promise<PullRequest[]> {
+  const query = `repo=${encodeURIComponent(repo)}${draft ? "&draft=true" : ""}`;
+  const response = await fetch(`/api/pulls?${query}`);
   if (!response.ok) {
     throw new Error(`Patchwork API answered ${response.status}`);
   }

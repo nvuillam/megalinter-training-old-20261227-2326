@@ -5,7 +5,7 @@ name: MegaLinter
 
 # Trigger mega-linter at every push. Action will also be visible from
 # Pull Requests to main
-on: # yamllint disable-line rule:truthy
+"on":
   # Comment this line to trigger action only on pull-requests
   # (not recommended if you don't pay for GH Actions)
   push:
@@ -65,6 +65,7 @@ jobs:
           # Only define `secrets.PAT` if you fully understand the trade-off.
           token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
           # persist-credentials: false # Comment this line and uncomment the next one if you use APPLY_FIXES
+          # Kept on purpose: the job pushes the fixes of the linters with the credentials of the checkout
           persist-credentials: true # zizmor: ignore[artipacked]
 
           # If you use VALIDATE_ALL_CODEBASE = true, you can remove this line to
@@ -84,6 +85,7 @@ jobs:
             github.event_name == 'push' ||
             github.event.pull_request.head.repo.full_name == github.repository
           )
+        # A failure here must not fail the job: the step only decides whether the fixes are applied
         continue-on-error: true
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -103,6 +105,7 @@ jobs:
 
         # You can override MegaLinter flavor used to have faster performances
         # More info at https://megalinter.io/latest/flavors/
+        # Not pinned to a hash on purpose: the project follows the beta of MegaLinter (MEGALINTER_VERSION: beta)
         uses: oxsecurity/megalinter@beta # zizmor: ignore[unpinned-uses]
 
         id: ml

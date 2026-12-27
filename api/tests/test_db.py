@@ -1,9 +1,12 @@
+"""Tests of the database access."""
+
 import sqlite3
 
 from patchwork import db
 
 
 def test_repo_name_is_not_interpreted_as_sql(tmp_path, monkeypatch):
+    """A repository name with SQL in it matches nothing."""
     database = str(tmp_path / "test.db")
     monkeypatch.setattr(db, "DATABASE", database)
     connection = sqlite3.connect(database)

@@ -1,0 +1,52 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patchwork-api
+  annotations:
+    checkov.io/skip1: CKV_K8S_14=No release tag is published yet to pin the image to
+    checkov.io/skip2: CKV_K8S_43=No release is published yet to take an image digest from
+    checkov.io/skip3: CKV_K8S_8=The API has no health endpoint yet to probe
+    checkov.io/skip4: CKV_K8S_9=The API has no health endpoint yet to probe
+    checkov.io/skip5: CKV_K8S_21=The namespace is chosen by the cluster that deploys it
+    checkov.io/skip6: CKV2_K8S_6=The demo cluster has no network policy support
+  labels:
+    app: patchwork-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: patchwork-api
+  template:
+    metadata:
+      labels:
+        app: patchwork-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          # DS200005 (unpinned image) is accepted: no release is published yet to pin the image to.
+          # Same reason as the checkov skips CKV_K8S_14 and CKV_K8S_43
+          image: ghcr.io/patchwork/api:latest # DevSkim: ignore DS200005
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          ports:
+            - containerPort: 8080
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities:
+              drop:
+                - ALL
