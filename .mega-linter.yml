@@ -35,6 +35,24 @@ PYTHON_TY_PRE_COMMANDS:
   - command: pip install --no-cache-dir -r api/requirements.txt pytest==9.1.1
     cwd: workspace
 
+# Mypy reads the types of the API packages and of the stubs of requests and PyYAML (the packages do not ship types). It runs in the
+# virtualenv of mypy (/venvs/mypy) of the MegaLinter image, from the root of the workspace so that api/requirements.txt is found.
+# The commands of a linter run only when that linter runs: in CI only, since mypy is not in NATIVE_LINTERS
+PYTHON_MYPY_PRE_COMMANDS:
+  - command: pip install --no-cache-dir -r api/requirements.txt types-requests==2.33.0.20261030 types-PyYAML==6.0.12.20261226
+    cwd: workspace
+    venv: mypy
+    run_before_linters: true
+
+# One line that sums up the run in the log. The commands run after the linters and before the reporters, so the report files do
+# not exist yet: it counts the log that each linter leaves in linters_logs (<LINTER_KEY>-SUCCESS.log or <LINTER_KEY>-ERROR.log)
+POST_COMMANDS:
+  - command: >-
+      ran=$(ls megalinter-reports/linters_logs | wc -l);
+      failed=$(ls megalinter-reports/linters_logs | grep -c -e '-ERROR.log$');
+      echo "MegaLinter summary: $ran linters ran, $failed failed"
+    cwd: workspace
+
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
