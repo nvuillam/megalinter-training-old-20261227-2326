@@ -33,13 +33,17 @@ DISABLE_LINTERS:
 
 SHOW_ELAPSED_TIME: true
 
-# The Python linters resolve the imports of the project (yaml, requests, pytest) in their environment, so CI installs the
-# packages first, in the environment of pylint and in the system one used by pyright and ty. Native runs skip these
-# commands until the repository is approved with "mega-linter-runner --approve-repo"
-PRE_COMMANDS:
+# Pylint, pyright and ty resolve the imports of the project (yaml, requests, pytest) in their own environment, so CI installs
+# the packages of the API before each of them runs: in the environment of pylint, and in the system one for pyright and ty.
+# These commands are for CI only: ty is not in NATIVE_LINTERS, and pylint and pyright never run on a developer machine
+PYTHON_PYLINT_PRE_COMMANDS:
   - command: pip install --no-cache-dir -r api/requirements.txt pytest==9.1.1
     cwd: workspace
     venv: pylint
+PYTHON_PYRIGHT_PRE_COMMANDS:
+  - command: pip install --no-cache-dir -r api/requirements.txt pytest==9.1.1
+    cwd: workspace
+PYTHON_TY_PRE_COMMANDS:
   - command: pip install --no-cache-dir -r api/requirements.txt pytest==9.1.1
     cwd: workspace
 
@@ -66,7 +70,6 @@ NATIVE_LINTERS:
   - PYTHON_FLAKE8
   - PYTHON_ISORT
   - PYTHON_RUFF
-  - PYTHON_TY
   - SQL_SQLFLUFF
   - TERRAFORM_TERRAFORM_FMT
   - TYPESCRIPT_ES
