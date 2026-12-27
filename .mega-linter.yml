@@ -69,3 +69,6 @@ COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today (duplication of w
 # lychee checks external websites: its count changes without any code change, it reports without blocking
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
+
+# Agent skills installed by "npx skills add oxsecurity/megalinter/skills": third-party files we do not edit, updated with the skills CLI
+FILTER_REGEX_EXCLUDE: (.claude/skills/|.agents/skills/)
