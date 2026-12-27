@@ -20,6 +20,8 @@ resource "aws_kms_key" "web" {
 
 resource "aws_s3_bucket" "web" {
   #checkov:skip=CKV_AWS_144:Cross-region replication needs a second region, which the demo does not use
+  #checkov:skip=CKV_AWS_18:Access logging needs a separate log bucket, which the demo does not have
+  #checkov:skip=CKV2_AWS_62:Event notifications need a topic or queue to send to, which the demo does not have
   bucket = "patchwork-web-demo"
 }
 
