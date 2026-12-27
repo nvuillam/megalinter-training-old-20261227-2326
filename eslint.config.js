@@ -30,6 +30,8 @@ module.exports = [
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
+      // The base rule does not understand TypeScript (types, enums): @typescript-eslint/no-unused-vars from the
+      // recommended rules above replaces it
       'no-unused-vars': 'off'
     }
   }
