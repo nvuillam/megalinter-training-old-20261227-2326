@@ -28,6 +28,7 @@
     "kwame",
     "lindqvist",
     "megalinter",
+    "mypy",
     "nocasematch",
     "octo",
     "okonkwo",
@@ -54,6 +55,8 @@
     "urllib",
     "venkataraghavan",
     "venv",
+    "venvs",
+    "virtualenv",
     "zizmor"
   ],
   "version": "0.2"
