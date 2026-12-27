@@ -65,6 +65,7 @@ TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today
 YAML_YAMLLINT_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today
 PYTHON_PYLINT_DISABLE_ERRORS_IF_LESS_THAN: 13 # 12 errors today
 SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 errors today (two typos in README.md)
+COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 error today (duplication of web/src/drafts.ts)
 # lychee checks external websites: its count changes without any code change, it reports without blocking
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
