@@ -36,9 +36,9 @@ PYTHON_TY_PRE_COMMANDS:
     cwd: workspace
 
 # Mypy reads the types of the API packages and of the stubs of requests and PyYAML (the packages do not ship types). It runs in the
-# virtualenv of mypy (/venvs/mypy) of the MegaLinter image, once, before the linters (pip commands can not run in parallel),
-# from the root of the workspace so that api/requirements.txt is found. CI only: mypy is not in NATIVE_LINTERS
-PRE_COMMANDS:
+# virtualenv of mypy (/venvs/mypy) of the MegaLinter image, from the root of the workspace so that api/requirements.txt is found.
+# The commands of a linter run only when that linter runs: in CI only, since mypy is not in NATIVE_LINTERS
+PYTHON_MYPY_PRE_COMMANDS:
   - command: pip install --no-cache-dir -r api/requirements.txt types-requests==2.33.0.20261030 types-PyYAML==6.0.12.20261226
     cwd: workspace
     venv: mypy
