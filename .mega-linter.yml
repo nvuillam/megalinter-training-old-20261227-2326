@@ -18,9 +18,14 @@ APPLY_FIXES: all
 # default
 # ENABLE_LINTERS:
 
-# Grype is left out: Trivy (REPOSITORY_TRIVY) and OSV-Scanner (REPOSITORY_OSV_SCANNER) find the same vulnerabilities, faster
+# Linters left out of MegaLinter, each with its reason
 DISABLE_LINTERS:
+  # Slow, and Trivy (REPOSITORY_TRIVY) and OSV-Scanner (REPOSITORY_OSV_SCANNER) find the same vulnerabilities
   - REPOSITORY_GRYPE
+  # These download plugins or schemas from a website (GitHub for tflint, SchemaStore for v8r): they fail when that website does
+  - TERRAFORM_TFLINT
+  - JSON_V8R
+  - YAML_V8R
 
 # DISABLE:
 # - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
