@@ -39,6 +39,7 @@
     "pytest",
     "pythonpath",
     "ravi",
+    "sarif",
     "seccomp",
     "setenv",
     "shellcheck",
