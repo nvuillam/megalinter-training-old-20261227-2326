@@ -5,10 +5,9 @@
 ---
 # MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
 MEGALINTER_FLAVOR: all
-MEGALINTER_VERSION: beta
-
-# all, none, or list of linter keys
-APPLY_FIXES: all
+# Shared settings of the Patchwork repositories (MegaLinter version, disabled linters, reports, timeout)
+EXTENDS:
+  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
 
 # If you use ENABLE variable, all other languages/formats/tooling-formats will
 # be disabled by default
@@ -18,25 +17,9 @@ APPLY_FIXES: all
 # default
 # ENABLE_LINTERS:
 
-# Linters left out of MegaLinter, each with its reason
-DISABLE_LINTERS:
-  # Slow, and Trivy (REPOSITORY_TRIVY) and OSV-Scanner (REPOSITORY_OSV_SCANNER) find the same vulnerabilities
-  - REPOSITORY_GRYPE
-  # These download plugins or schemas from a website (GitHub for tflint, SchemaStore for v8r): they fail when that website does
-  - TERRAFORM_TFLINT
-  - JSON_V8R
-  - YAML_V8R
-  # Downloads the schemas of the Kubernetes resources from raw.githubusercontent.com: it fails when that website does
-  - KUBERNETES_KUBECONFORM
-
 # DISABLE:
 # - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
 # - SPELL # Uncomment to disable checks of spelling mistakes
-
-SHOW_ELAPSED_TIME: true
-
-# Produces the SARIF report that the workflow sends to the Security tab of the repository (Code scanning)
-SARIF_REPORTER: true
 
 # Pylint, pyright and ty resolve the imports of the project (yaml, requests, pytest) in their own environment, so CI installs
 # the packages of the API before each of them runs: in the environment of pylint, and in the system one for pyright and ty.
@@ -85,13 +68,6 @@ NATIVE_LINTERS:
 # bandit B101 flags "assert", which is how pytest tests are written. The tests have no security surface
 PYTHON_BANDIT_FILTER_REGEX_EXCLUDE: (api/tests/)
 
-# lychee checks external websites: its count changes without any code change, it reports without blocking
-DISABLE_ERRORS_LINTERS:
-  - SPELL_LYCHEE
-
 # Files we do not maintain: agent skills installed by "npx skills add oxsecurity/megalinter/skills" (updated with the skills CLI),
 # generated code (web/dist/) and vendored code (web/vendor/). web/src/ stays linted
 FILTER_REGEX_EXCLUDE: (.claude/skills/|.agents/skills/|web/dist/|web/vendor/)
-
-# Faster: no linter holds the CI for more than 3 minutes
-LINTER_TIMEOUT_SECONDS: 180
