@@ -3,6 +3,11 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: patchwork-api
+  annotations:
+    checkov.io/skip1: CKV_K8S_14=No release tag is published yet to pin the image to
+    checkov.io/skip2: CKV_K8S_43=No release is published yet to take an image digest from
+    checkov.io/skip3: CKV_K8S_8=The API has no health endpoint yet to probe
+    checkov.io/skip4: CKV_K8S_9=The API has no health endpoint yet to probe
   labels:
     app: patchwork-api
 spec:

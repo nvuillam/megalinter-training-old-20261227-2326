@@ -12,8 +12,59 @@ provider "aws" {
   region = var.region
 }
 
-# The static page of Patchwork. Public so the demo worked from any laptop.
+# The static page of Patchwork. The bucket is private: the page is not served from it directly.
+resource "aws_kms_key" "web" {
+  description         = "Encrypts the bucket of the Patchwork static page"
+  enable_key_rotation = true
+}
+
 resource "aws_s3_bucket" "web" {
+  #checkov:skip=CKV_AWS_144:Cross-region replication needs a second region, which the demo does not use
   bucket = "patchwork-web-demo"
-  acl    = "public-read"
+}
+
+resource "aws_s3_bucket_public_access_block" "web" {
+  bucket                  = aws_s3_bucket.web.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_versioning" "web" {
+  bucket = aws_s3_bucket.web.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "web" {
+  bucket = aws_s3_bucket.web.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.web.arn
+    }
+  }
+}
+
+resource "aws_s3_bucket_lifecycle_configuration" "web" {
+  bucket = aws_s3_bucket.web.id
+
+  rule {
+    id     = "expire-old-versions"
+    status = "Enabled"
+
+    filter {}
+
+    noncurrent_version_expiration {
+      noncurrent_days = 90
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+  }
 }
