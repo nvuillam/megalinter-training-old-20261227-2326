@@ -35,6 +35,9 @@ DISABLE_LINTERS:
 
 SHOW_ELAPSED_TIME: true
 
+# Produces the SARIF report that the workflow sends to the Security tab of the repository (Code scanning)
+SARIF_REPORTER: true
+
 # Pylint, pyright and ty resolve the imports of the project (yaml, requests, pytest) in their own environment, so CI installs
 # the packages of the API before each of them runs: in the environment of pylint, and in the system one for pyright and ty.
 # These commands are for CI only: ty is not in NATIVE_LINTERS, and pylint and pyright never run on a developer machine
