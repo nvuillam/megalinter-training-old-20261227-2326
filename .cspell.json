@@ -15,6 +15,7 @@
     "artipacked",
     "certifi",
     "healthcheck",
+    "devskim",
     "hackathon",
     "idna",
     "isort",
