@@ -1,7 +1,7 @@
 ---
 # Drafts the release notes of a Patchwork version. Started by hand from the Actions tab.
 name: Release notes
-on:
+"on":
   workflow_dispatch:
     inputs:
       version:
