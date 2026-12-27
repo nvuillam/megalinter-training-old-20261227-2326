@@ -13,9 +13,25 @@ provider "aws" {
 }
 
 # The static page of Patchwork. The bucket is private: the page is not served from it directly.
+data "aws_caller_identity" "current" {}
+
 resource "aws_kms_key" "web" {
   description         = "Encrypts the bucket of the Patchwork static page"
   enable_key_rotation = true
+
+  # The account administers the key through IAM, as AWS does by default
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "AdministerWithIam"
+        Effect    = "Allow"
+        Principal = { AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root" }
+        Action    = "kms:*"
+        Resource  = "*"
+      }
+    ]
+  })
 }
 
 resource "aws_s3_bucket" "web" {

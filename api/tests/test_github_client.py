@@ -1,5 +1,7 @@
 """Tests of the code host client."""
 
+from types import SimpleNamespace
+
 import pytest
 
 requests = pytest.importorskip("requests")
@@ -23,17 +25,9 @@ def test_request_sends_the_key(monkeypatch):
     """The key is sent as a bearer token."""
     seen = {}
 
-    class Response:
-        """A response with no pull requests."""
-
-        @staticmethod
-        def json():
-            """Return an empty list."""
-            return []
-
     def fake_get(url, headers, timeout):
         seen.update(url=url, headers=headers, timeout=timeout)
-        return Response()
+        return SimpleNamespace(json=list)
 
     monkeypatch.setenv("PATCHWORK_API_KEY", "k")
     monkeypatch.setattr(requests, "get", fake_get)

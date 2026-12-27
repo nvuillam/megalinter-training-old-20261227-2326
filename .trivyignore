@@ -1,3 +1,19 @@
 # DS-0026 (missing HEALTHCHECK, LOW): accepted for api/Dockerfile, the container runs a one-shot
 # command (python -m patchwork.app <repo>), there is no service to probe. Re-assess if it becomes a server
 DS-0026
+
+# AWS-0089 (bucket logging disabled, LOW): accepted for the demo bucket in infra/terraform/main.tf, access logging needs a
+# separate log bucket that the demo does not have. Same reason as the checkov skip CKV_AWS_18
+AWS-0089
+
+# KSV-0013 (image without a fixed tag, MEDIUM): accepted for kubernetes/deployment.yaml, no release tag is published yet to
+# pin the image to. Same reason as the checkov skip CKV_K8S_14
+KSV-0013
+
+# KSV-0110 (default namespace, LOW): accepted for kubernetes/deployment.yaml, the cluster that deploys it chooses the
+# namespace. Same reason as the checkov skip CKV_K8S_21
+KSV-0110
+
+# KSV-0125 (image from an untrusted registry, MEDIUM): accepted for kubernetes/deployment.yaml, the image is built and
+# published by this project on ghcr.io, which Trivy does not list among its trusted registries
+KSV-0125

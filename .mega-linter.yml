@@ -28,6 +28,16 @@ DISABLE_LINTERS:
 
 SHOW_ELAPSED_TIME: true
 
+# The Python linters resolve the imports of the project (yaml, requests, pytest) in their environment, so CI installs the
+# packages first, in the environment of pylint and in the system one used by pyright and ty. Native runs skip these
+# commands until the repository is approved with "mega-linter-runner --approve-repo"
+PRE_COMMANDS:
+  - command: pip install --no-cache-dir -r api/requirements.txt pytest==9.1.1
+    cwd: workspace
+    venv: pylint
+  - command: pip install --no-cache-dir -r api/requirements.txt pytest==9.1.1
+    cwd: workspace
+
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
