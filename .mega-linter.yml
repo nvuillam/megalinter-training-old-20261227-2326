@@ -18,6 +18,10 @@ APPLY_FIXES: all
 # default
 # ENABLE_LINTERS:
 
+# Grype is left out: Trivy (REPOSITORY_TRIVY) and OSV-Scanner (REPOSITORY_OSV_SCANNER) find the same vulnerabilities, faster
+DISABLE_LINTERS:
+  - REPOSITORY_GRYPE
+
 # DISABLE:
 # - COPYPASTE # Uncomment to disable checks of excessive copy-pastes
 # - SPELL # Uncomment to disable checks of spelling mistakes
