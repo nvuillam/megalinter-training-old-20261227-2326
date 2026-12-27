@@ -13,7 +13,9 @@
   "noConfigSearch": true,
   "words": [
     "artipacked",
+    "certifi",
     "hackathon",
+    "idna",
     "isort",
     "jscpd",
     "jsonlint",
@@ -23,6 +25,7 @@
     "oxsecurity",
     "pipx",
     "pycache",
+    "pyrightconfig",
     "pytest",
     "pythonpath",
     "shellcheck",
@@ -30,6 +33,7 @@
     "skipfix",
     "sqlfluff",
     "stefanzweifel",
+    "urllib",
     "venv",
     "zizmor"
   ],
